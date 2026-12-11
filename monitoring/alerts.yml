@@ -1,0 +1,34 @@
+groups:
+  - name: bank_reco
+    rules:
+      - alert: BankRecoApiUnavailable
+        expr: up{job="bank_reco"} == 0 or bank_reco_model_ready{job="bank_reco"} == 0
+        for: 2m
+        annotations:
+          summary: API недоступен или модель не загружена
+
+      - alert: BankRecoHighErrorRate
+        expr: >-
+          sum(increase(bank_reco_http_requests_total{endpoint="/recommend",status_class="5xx"}[5m]))
+          / clamp_min(sum(increase(bank_reco_http_requests_total{endpoint="/recommend"}[5m])), 1) > 0.05
+          and sum(increase(bank_reco_http_requests_total{endpoint="/recommend"}[5m])) >= 20
+        for: 5m
+        annotations:
+          summary: Доля ответов 5xx превышает 5 процентов
+
+      - alert: BankRecoHighLatency
+        expr: >-
+          histogram_quantile(0.95, sum by (le) (rate(bank_reco_recommend_duration_seconds_bucket[5m]))) > 0.5
+          and sum(increase(bank_reco_recommend_duration_seconds_count[5m])) >= 20
+        for: 5m
+        annotations:
+          summary: p95 времени ответа превышает 0,5 секунды
+
+      - alert: BankRecoMissingProfileValues
+        expr: >-
+          sum by (feature) (increase(bank_reco_missing_profile_values_total[30m]))
+          / scalar(clamp_min(sum(increase(bank_reco_scored_clients_total[30m])), 1)) > 0.30
+          and on () sum(increase(bank_reco_scored_clients_total[30m])) >= 100
+        for: 15m
+        annotations:
+          summary: Больше 30 процентов пропусков в признаке {{ $labels.feature }}

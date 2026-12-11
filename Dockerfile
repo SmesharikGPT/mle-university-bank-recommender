@@ -1,0 +1,22 @@
+FROM python:3.13-slim-bookworm
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    OMP_NUM_THREADS=1
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements-api.txt .
+RUN python -m pip install --no-cache-dir -r requirements-api.txt
+
+COPY bank_reco/ bank_reco/
+COPY models/model.bin models/model.bin
+
+USER 10001:10001
+EXPOSE 8000
+
+CMD ["python", "-m", "uvicorn", "bank_reco.api:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--no-access-log"]

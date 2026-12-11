@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!requirements-api.txt
+!bank_reco/
+!bank_reco/**/*.py
+!models/
+!models/model.bin
