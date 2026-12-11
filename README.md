@@ -92,7 +92,7 @@ python -m bank_reco.train --tracking-uri http://127.0.0.1:5000
 docker compose up --build -d
 ```
 
-Swagger UI доступен по адресу [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). Для локального запуска без Docker установите `requirements-api.txt` и используйте `python -m uvicorn bank_reco.api:app`. Контракт запроса и пример вызова описаны в документации API.
+В конфигурации Compose API опубликован на порту 8088. Внешний порт можно изменить через `BANK_RECO_API_PORT`. Для запуска без Docker установите `requirements-api.txt` и выполните `python -m uvicorn bank_reco.api:app --no-access-log`. Uvicorn по умолчанию использует порт 8000. [Swagger UI в Docker](http://127.0.0.1:8088/docs) · [Контракт и пример запроса](docs/api.md)
 
 ## Сопровождение
 

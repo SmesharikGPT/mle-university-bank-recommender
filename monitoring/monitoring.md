@@ -1,6 +1,6 @@
 # Мониторинг и проверка качества
 
-`docker compose up -d --build` запускает API и Prometheus. В Prometheus на `http://127.0.0.1:9090/targets` видны цели `bank_reco` и `prometheus`. API публикует метрики по адресу `http://127.0.0.1:8000/metrics`. Prometheus проверяет их раз в 15 секунд и хранит 15 дней. Состояния правил из [alerts.yml](alerts.yml) отображаются на `http://127.0.0.1:9090/alerts`.
+`docker compose up -d --build` запускает API и Prometheus. В Prometheus на `http://127.0.0.1:9090/targets` видны цели `bank_reco` и `prometheus`. API публикует метрики по адресу `http://127.0.0.1:8088/metrics`. Prometheus проверяет их раз в 15 секунд и хранит 15 дней. Состояния правил из [alerts.yml](alerts.yml) отображаются на `http://127.0.0.1:9090/alerts`.
 
 Сервер MLflow для экспериментов запускается отдельно через `scripts/start_mlflow.sh`. Его доступность проверяется по `http://127.0.0.1:5000/health`, а метрики качества и артефакты каждого зарегистрированного запуска доступны в интерфейсе MLflow.
 
