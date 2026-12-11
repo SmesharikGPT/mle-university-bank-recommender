@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+/data/
+/work/
+/.mlflow/
+/mlruns/
+/runtime/*
+!/runtime/.gitkeep
+catboost_info/
+.env

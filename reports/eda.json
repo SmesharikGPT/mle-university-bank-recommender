@@ -1,0 +1,585 @@
+{
+  "sha256": "51f919f6cc7145b214010895b303c0e76070cc947112cb3d31d060c23cc29c98",
+  "rows": 13647309,
+  "clients": 956645,
+  "months": [
+    {
+      "month": "2015-01",
+      "date": "2015-01-28",
+      "rows": 625457,
+      "clients": 625457,
+      "first_seen_clients": 625457,
+      "active_clients": 332617,
+      "known_activity_clients": 618504,
+      "adjacent_clients": null,
+      "complete_pairs": null,
+      "acquiring_clients": null,
+      "acquisitions": null
+    },
+    {
+      "month": "2015-02",
+      "date": "2015-02-28",
+      "rows": 627394,
+      "clients": 627394,
+      "first_seen_clients": 4468,
+      "active_clients": 335770,
+      "known_activity_clients": 621454,
+      "adjacent_clients": 622926,
+      "complete_pairs": 620113,
+      "acquiring_clients": 23774,
+      "acquisitions": 31364
+    },
+    {
+      "month": "2015-03",
+      "date": "2015-03-28",
+      "rows": 629209,
+      "clients": 629209,
+      "first_seen_clients": 3976,
+      "active_clients": 338773,
+      "known_activity_clients": 624118,
+      "adjacent_clients": 625094,
+      "complete_pairs": 622387,
+      "acquiring_clients": 25184,
+      "acquisitions": 31934
+    },
+    {
+      "month": "2015-04",
+      "date": "2015-04-28",
+      "rows": 630367,
+      "clients": 630367,
+      "first_seen_clients": 3423,
+      "active_clients": 341516,
+      "known_activity_clients": 626075,
+      "adjacent_clients": 626698,
+      "complete_pairs": 623990,
+      "acquiring_clients": 25480,
+      "acquisitions": 30410
+    },
+    {
+      "month": "2015-05",
+      "date": "2015-05-28",
+      "rows": 631957,
+      "clients": 631957,
+      "first_seen_clients": 3501,
+      "active_clients": 344597,
+      "known_activity_clients": 628360,
+      "adjacent_clients": 628135,
+      "complete_pairs": 625364,
+      "acquiring_clients": 21189,
+      "acquisitions": 26296
+    },
+    {
+      "month": "2015-06",
+      "date": "2015-06-28",
+      "rows": 632110,
+      "clients": 632110,
+      "first_seen_clients": 3217,
+      "active_clients": 347372,
+      "known_activity_clients": 630249,
+      "adjacent_clients": 628603,
+      "complete_pairs": 626772,
+      "acquiring_clients": 33310,
+      "acquisitions": 41737
+    },
+    {
+      "month": "2015-07",
+      "date": "2015-07-28",
+      "rows": 829817,
+      "clients": 829817,
+      "first_seen_clients": 193115,
+      "active_clients": 355961,
+      "known_activity_clients": 829817,
+      "adjacent_clients": 630249,
+      "complete_pairs": 630242,
+      "acquiring_clients": 26097,
+      "acquisitions": 33362
+    },
+    {
+      "month": "2015-08",
+      "date": "2015-08-28",
+      "rows": 843201,
+      "clients": 843201,
+      "first_seen_clients": 14799,
+      "active_clients": 362581,
+      "known_activity_clients": 843201,
+      "adjacent_clients": 828361,
+      "complete_pairs": 828361,
+      "acquiring_clients": 24326,
+      "acquisitions": 29490
+    },
+    {
+      "month": "2015-09",
+      "date": "2015-09-28",
+      "rows": 865440,
+      "clients": 865440,
+      "first_seen_clients": 23598,
+      "active_clients": 370928,
+      "known_activity_clients": 865440,
+      "adjacent_clients": 841795,
+      "complete_pairs": 841795,
+      "acquiring_clients": 28479,
+      "acquisitions": 35696
+    },
+    {
+      "month": "2015-10",
+      "date": "2015-10-28",
+      "rows": 892251,
+      "clients": 892251,
+      "first_seen_clients": 28495,
+      "active_clients": 377715,
+      "known_activity_clients": 892251,
+      "adjacent_clients": 863690,
+      "complete_pairs": 863690,
+      "acquiring_clients": 32208,
+      "acquisitions": 39803
+    },
+    {
+      "month": "2015-11",
+      "date": "2015-11-28",
+      "rows": 906109,
+      "clients": 906109,
+      "first_seen_clients": 15862,
+      "active_clients": 381744,
+      "known_activity_clients": 906109,
+      "adjacent_clients": 890170,
+      "complete_pairs": 890170,
+      "acquiring_clients": 28036,
+      "acquisitions": 35215
+    },
+    {
+      "month": "2015-12",
+      "date": "2015-12-28",
+      "rows": 912021,
+      "clients": 912021,
+      "first_seen_clients": 7667,
+      "active_clients": 384724,
+      "known_activity_clients": 912021,
+      "adjacent_clients": 904294,
+      "complete_pairs": 904294,
+      "acquiring_clients": 33684,
+      "acquisitions": 42353
+    },
+    {
+      "month": "2016-01",
+      "date": "2016-01-28",
+      "rows": 916269,
+      "clients": 916269,
+      "first_seen_clients": 7234,
+      "active_clients": 387782,
+      "known_activity_clients": 916269,
+      "adjacent_clients": 908930,
+      "complete_pairs": 908930,
+      "acquiring_clients": 26268,
+      "acquisitions": 30956
+    },
+    {
+      "month": "2016-02",
+      "date": "2016-02-28",
+      "rows": 920904,
+      "clients": 920904,
+      "first_seen_clients": 6473,
+      "active_clients": 389966,
+      "known_activity_clients": 920904,
+      "adjacent_clients": 914329,
+      "complete_pairs": 914329,
+      "acquiring_clients": 36071,
+      "acquisitions": 49024
+    },
+    {
+      "month": "2016-03",
+      "date": "2016-03-28",
+      "rows": 925076,
+      "clients": 925076,
+      "first_seen_clients": 5913,
+      "active_clients": 392937,
+      "known_activity_clients": 925076,
+      "adjacent_clients": 919070,
+      "complete_pairs": 919070,
+      "acquiring_clients": 27735,
+      "acquisitions": 35203
+    },
+    {
+      "month": "2016-04",
+      "date": "2016-04-28",
+      "rows": 928274,
+      "clients": 928274,
+      "first_seen_clients": 4754,
+      "active_clients": 394479,
+      "known_activity_clients": 928274,
+      "adjacent_clients": 923414,
+      "complete_pairs": 923414,
+      "acquiring_clients": 26736,
+      "acquisitions": 32962
+    },
+    {
+      "month": "2016-05",
+      "date": "2016-05-28",
+      "rows": 931453,
+      "clients": 931453,
+      "first_seen_clients": 4693,
+      "active_clients": 395723,
+      "known_activity_clients": 931453,
+      "adjacent_clients": 926663,
+      "complete_pairs": 926663,
+      "acquiring_clients": 27875,
+      "acquisitions": 35843
+    }
+  ],
+  "fields": [
+    {
+      "field": "fecha_dato",
+      "missing_count": 0
+    },
+    {
+      "field": "ncodpers",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_empleado",
+      "missing_count": 27734
+    },
+    {
+      "field": "pais_residencia",
+      "missing_count": 27734
+    },
+    {
+      "field": "sexo",
+      "missing_count": 27804
+    },
+    {
+      "field": "age",
+      "missing_count": 27734
+    },
+    {
+      "field": "fecha_alta",
+      "missing_count": 27734
+    },
+    {
+      "field": "ind_nuevo",
+      "missing_count": 27734
+    },
+    {
+      "field": "antiguedad",
+      "missing_count": 27734
+    },
+    {
+      "field": "indrel",
+      "missing_count": 27734
+    },
+    {
+      "field": "ult_fec_cli_1t",
+      "missing_count": 13622516
+    },
+    {
+      "field": "indrel_1mes",
+      "missing_count": 149781
+    },
+    {
+      "field": "tiprel_1mes",
+      "missing_count": 149781
+    },
+    {
+      "field": "indresi",
+      "missing_count": 27734
+    },
+    {
+      "field": "indext",
+      "missing_count": 27734
+    },
+    {
+      "field": "conyuemp",
+      "missing_count": 13645501
+    },
+    {
+      "field": "canal_entrada",
+      "missing_count": 186126
+    },
+    {
+      "field": "indfall",
+      "missing_count": 27734
+    },
+    {
+      "field": "tipodom",
+      "missing_count": 27735
+    },
+    {
+      "field": "cod_prov",
+      "missing_count": 93591
+    },
+    {
+      "field": "nomprov",
+      "missing_count": 93591
+    },
+    {
+      "field": "ind_actividad_cliente",
+      "missing_count": 27734
+    },
+    {
+      "field": "renta",
+      "missing_count": 2794375
+    },
+    {
+      "field": "segmento",
+      "missing_count": 189368
+    },
+    {
+      "field": "ind_ahor_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_aval_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_cco_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_cder_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_cno_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_ctju_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_ctma_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_ctop_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_ctpp_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_deco_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_deme_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_dela_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_ecue_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_fond_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_hip_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_plan_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_pres_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_reca_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_tjcr_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_valo_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_viv_fin_ult1",
+      "missing_count": 0
+    },
+    {
+      "field": "ind_nomina_ult1",
+      "missing_count": 16063
+    },
+    {
+      "field": "ind_nom_pens_ult1",
+      "missing_count": 16063
+    },
+    {
+      "field": "ind_recibo_ult1",
+      "missing_count": 0
+    }
+  ],
+  "products": [
+    {
+      "product": "ind_ahor_fin_ult1",
+      "owned": 1396,
+      "known": 13647309,
+      "acquired": 2
+    },
+    {
+      "product": "ind_aval_fin_ult1",
+      "owned": 316,
+      "known": 13647309,
+      "acquired": 4
+    },
+    {
+      "product": "ind_cco_fin_ult1",
+      "owned": 8945588,
+      "known": 13647309,
+      "acquired": 69077
+    },
+    {
+      "product": "ind_cder_fin_ult1",
+      "owned": 5376,
+      "known": 13647309,
+      "acquired": 136
+    },
+    {
+      "product": "ind_cno_fin_ult1",
+      "owned": 1103620,
+      "known": 13647309,
+      "acquired": 37098
+    },
+    {
+      "product": "ind_ctju_fin_ult1",
+      "owned": 129297,
+      "known": 13647309,
+      "acquired": 482
+    },
+    {
+      "product": "ind_ctma_fin_ult1",
+      "owned": 132742,
+      "known": 13647309,
+      "acquired": 6854
+    },
+    {
+      "product": "ind_ctop_fin_ult1",
+      "owned": 1760616,
+      "known": 13647309,
+      "acquired": 3869
+    },
+    {
+      "product": "ind_ctpp_fin_ult1",
+      "owned": 591008,
+      "known": 13647309,
+      "acquired": 2418
+    },
+    {
+      "product": "ind_deco_fin_ult1",
+      "owned": 24275,
+      "known": 13647309,
+      "acquired": 3059
+    },
+    {
+      "product": "ind_deme_fin_ult1",
+      "owned": 22668,
+      "known": 13647309,
+      "acquired": 250
+    },
+    {
+      "product": "ind_dela_fin_ult1",
+      "owned": 586381,
+      "known": 13647309,
+      "acquired": 12658
+    },
+    {
+      "product": "ind_ecue_fin_ult1",
+      "owned": 1129227,
+      "known": 13647309,
+      "acquired": 26361
+    },
+    {
+      "product": "ind_fond_fin_ult1",
+      "owned": 252284,
+      "known": 13647309,
+      "acquired": 3692
+    },
+    {
+      "product": "ind_hip_fin_ult1",
+      "owned": 80336,
+      "known": 13647309,
+      "acquired": 75
+    },
+    {
+      "product": "ind_plan_fin_ult1",
+      "owned": 125159,
+      "known": 13647309,
+      "acquired": 618
+    },
+    {
+      "product": "ind_pres_fin_ult1",
+      "owned": 35857,
+      "known": 13647309,
+      "acquired": 147
+    },
+    {
+      "product": "ind_reca_fin_ult1",
+      "owned": 716980,
+      "known": 13647309,
+      "acquired": 9229
+    },
+    {
+      "product": "ind_tjcr_fin_ult1",
+      "owned": 605786,
+      "known": 13647309,
+      "acquired": 69118
+    },
+    {
+      "product": "ind_valo_fin_ult1",
+      "owned": 349475,
+      "known": 13647309,
+      "acquired": 4848
+    },
+    {
+      "product": "ind_viv_fin_ult1",
+      "owned": 52511,
+      "known": 13647309,
+      "acquired": 70
+    },
+    {
+      "product": "ind_nomina_ult1",
+      "owned": 745961,
+      "known": 13631246,
+      "acquired": 73753
+    },
+    {
+      "product": "ind_nom_pens_ult1",
+      "owned": 810085,
+      "known": 13631246,
+      "acquired": 84709
+    },
+    {
+      "product": "ind_recibo_ult1",
+      "owned": 1745712,
+      "known": 13647309,
+      "acquired": 153121
+    }
+  ],
+  "activity": [
+    {
+      "group": "active",
+      "pairs": 5837037,
+      "acquiring_clients": 400082
+    },
+    {
+      "group": "inactive",
+      "pairs": 6824807,
+      "acquiring_clients": 45917
+    },
+    {
+      "group": "unknown",
+      "pairs": 7740,
+      "acquiring_clients": 453
+    }
+  ]
+}
