@@ -1,0 +1,1006 @@
+{
+  "sha256": "51f919f6cc7145b214010895b303c0e76070cc947112cb3d31d060c23cc29c98",
+  "version": "catboost-2016-04-51f919f6cc71-v1",
+  "fit_end": "2016-04",
+  "validation_month": "2016-04",
+  "test_month": "2016-05",
+  "parameters": {
+    "seed": 42,
+    "top_k": 7,
+    "monthly_limit": 8000,
+    "segment_prior": 50,
+    "validation_train_months": [
+      "2015-02",
+      "2015-03",
+      "2015-04",
+      "2015-05",
+      "2015-06",
+      "2015-07",
+      "2015-08",
+      "2015-09",
+      "2015-10",
+      "2015-11",
+      "2015-12",
+      "2016-01",
+      "2016-02",
+      "2016-03"
+    ],
+    "final_train_months": [
+      "2015-02",
+      "2015-03",
+      "2015-04",
+      "2015-05",
+      "2015-06",
+      "2015-07",
+      "2015-08",
+      "2015-09",
+      "2015-10",
+      "2015-11",
+      "2015-12",
+      "2016-01",
+      "2016-02",
+      "2016-03",
+      "2016-04"
+    ],
+    "validation_train_rows": 112000,
+    "final_train_rows": 120000,
+    "catboost": {
+      "iterations": 70,
+      "depth": 5,
+      "learning_rate": 0.18,
+      "border_count": 32,
+      "one_hot_max_size": 255,
+      "loss_function": "MultiClass",
+      "random_seed": 42,
+      "thread_count": 6,
+      "allow_writing_files": false,
+      "verbose": 20
+    }
+  },
+  "validation": {
+    "global": {
+      "map7": 0.6222015482958594,
+      "map7_all": 0.018014867215829625,
+      "recall7": 0.9499089866347497,
+      "hit_rate7": 0.9543686415320167,
+      "coverage7": 0.8333333333333334,
+      "clients": 923414,
+      "adjacent_clients": 923414,
+      "buyers": 26736,
+      "buy_rate": 0.028953427173510474,
+      "per_product": [
+        {
+          "product": "ind_ahor_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_aval_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_cco_fin_ult1",
+          "acquired": 4027,
+          "hits": 4027,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_cder_fin_ult1",
+          "acquired": 5,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_cno_fin_ult1",
+          "acquired": 2381,
+          "hits": 2381,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_ctju_fin_ult1",
+          "acquired": 40,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_ctma_fin_ult1",
+          "acquired": 596,
+          "hits": 18,
+          "recall7": 0.030201342281879196
+        },
+        {
+          "product": "ind_ctop_fin_ult1",
+          "acquired": 240,
+          "hits": 24,
+          "recall7": 0.1
+        },
+        {
+          "product": "ind_ctpp_fin_ult1",
+          "acquired": 161,
+          "hits": 6,
+          "recall7": 0.037267080745341616
+        },
+        {
+          "product": "ind_deco_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_deme_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_dela_fin_ult1",
+          "acquired": 99,
+          "hits": 90,
+          "recall7": 0.9090909090909091
+        },
+        {
+          "product": "ind_ecue_fin_ult1",
+          "acquired": 2249,
+          "hits": 2249,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_fond_fin_ult1",
+          "acquired": 83,
+          "hits": 14,
+          "recall7": 0.1686746987951807
+        },
+        {
+          "product": "ind_hip_fin_ult1",
+          "acquired": 5,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_plan_fin_ult1",
+          "acquired": 21,
+          "hits": 1,
+          "recall7": 0.047619047619047616
+        },
+        {
+          "product": "ind_pres_fin_ult1",
+          "acquired": 4,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_reca_fin_ult1",
+          "acquired": 807,
+          "hits": 526,
+          "recall7": 0.6517967781908303
+        },
+        {
+          "product": "ind_tjcr_fin_ult1",
+          "acquired": 4100,
+          "hits": 4100,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_valo_fin_ult1",
+          "acquired": 128,
+          "hits": 30,
+          "recall7": 0.234375
+        },
+        {
+          "product": "ind_viv_fin_ult1",
+          "acquired": 3,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_nomina_ult1",
+          "acquired": 3790,
+          "hits": 3790,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_nom_pens_ult1",
+          "acquired": 4424,
+          "hits": 4424,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_recibo_ult1",
+          "acquired": 9799,
+          "hits": 9799,
+          "recall7": 1.0
+        }
+      ]
+    },
+    "segment": {
+      "map7": 0.6392558529371254,
+      "map7_all": 0.01850864778325538,
+      "recall7": 0.953683547775783,
+      "hit_rate7": 0.9579967085577499,
+      "coverage7": 0.875,
+      "clients": 923414,
+      "adjacent_clients": 923414,
+      "buyers": 26736,
+      "buy_rate": 0.028953427173510474,
+      "per_product": [
+        {
+          "product": "ind_ahor_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_aval_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_cco_fin_ult1",
+          "acquired": 4027,
+          "hits": 4027,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_cder_fin_ult1",
+          "acquired": 5,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_cno_fin_ult1",
+          "acquired": 2381,
+          "hits": 2380,
+          "recall7": 0.999580008399832
+        },
+        {
+          "product": "ind_ctju_fin_ult1",
+          "acquired": 40,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_ctma_fin_ult1",
+          "acquired": 596,
+          "hits": 6,
+          "recall7": 0.010067114093959731
+        },
+        {
+          "product": "ind_ctop_fin_ult1",
+          "acquired": 240,
+          "hits": 56,
+          "recall7": 0.23333333333333334
+        },
+        {
+          "product": "ind_ctpp_fin_ult1",
+          "acquired": 161,
+          "hits": 18,
+          "recall7": 0.11180124223602485
+        },
+        {
+          "product": "ind_deco_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_deme_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_dela_fin_ult1",
+          "acquired": 99,
+          "hits": 94,
+          "recall7": 0.9494949494949495
+        },
+        {
+          "product": "ind_ecue_fin_ult1",
+          "acquired": 2249,
+          "hits": 2249,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_fond_fin_ult1",
+          "acquired": 83,
+          "hits": 18,
+          "recall7": 0.21686746987951808
+        },
+        {
+          "product": "ind_hip_fin_ult1",
+          "acquired": 5,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_plan_fin_ult1",
+          "acquired": 21,
+          "hits": 1,
+          "recall7": 0.047619047619047616
+        },
+        {
+          "product": "ind_pres_fin_ult1",
+          "acquired": 4,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_reca_fin_ult1",
+          "acquired": 807,
+          "hits": 577,
+          "recall7": 0.7149938042131351
+        },
+        {
+          "product": "ind_tjcr_fin_ult1",
+          "acquired": 4100,
+          "hits": 4100,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_valo_fin_ult1",
+          "acquired": 128,
+          "hits": 45,
+          "recall7": 0.3515625
+        },
+        {
+          "product": "ind_viv_fin_ult1",
+          "acquired": 3,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_nomina_ult1",
+          "acquired": 3790,
+          "hits": 3790,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_nom_pens_ult1",
+          "acquired": 4424,
+          "hits": 4424,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_recibo_ult1",
+          "acquired": 9799,
+          "hits": 9799,
+          "recall7": 1.0
+        }
+      ]
+    },
+    "model": {
+      "map7": 0.8121892009347126,
+      "map7_all": 0.023515660880374867,
+      "recall7": 0.9763359016556952,
+      "hit_rate7": 0.9795780969479354,
+      "coverage7": 0.9583333333333334,
+      "clients": 923414,
+      "adjacent_clients": 923414,
+      "buyers": 26736,
+      "buy_rate": 0.028953427173510474,
+      "per_product": [
+        {
+          "product": "ind_ahor_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_aval_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_cco_fin_ult1",
+          "acquired": 4027,
+          "hits": 4027,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_cder_fin_ult1",
+          "acquired": 5,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_cno_fin_ult1",
+          "acquired": 2381,
+          "hits": 2358,
+          "recall7": 0.9903401931961361
+        },
+        {
+          "product": "ind_ctju_fin_ult1",
+          "acquired": 40,
+          "hits": 15,
+          "recall7": 0.375
+        },
+        {
+          "product": "ind_ctma_fin_ult1",
+          "acquired": 596,
+          "hits": 551,
+          "recall7": 0.924496644295302
+        },
+        {
+          "product": "ind_ctop_fin_ult1",
+          "acquired": 240,
+          "hits": 196,
+          "recall7": 0.8166666666666667
+        },
+        {
+          "product": "ind_ctpp_fin_ult1",
+          "acquired": 161,
+          "hits": 82,
+          "recall7": 0.5093167701863354
+        },
+        {
+          "product": "ind_deco_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_deme_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_dela_fin_ult1",
+          "acquired": 99,
+          "hits": 96,
+          "recall7": 0.9696969696969697
+        },
+        {
+          "product": "ind_ecue_fin_ult1",
+          "acquired": 2249,
+          "hits": 2184,
+          "recall7": 0.9710982658959537
+        },
+        {
+          "product": "ind_fond_fin_ult1",
+          "acquired": 83,
+          "hits": 33,
+          "recall7": 0.39759036144578314
+        },
+        {
+          "product": "ind_hip_fin_ult1",
+          "acquired": 5,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_plan_fin_ult1",
+          "acquired": 21,
+          "hits": 3,
+          "recall7": 0.14285714285714285
+        },
+        {
+          "product": "ind_pres_fin_ult1",
+          "acquired": 4,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_reca_fin_ult1",
+          "acquired": 807,
+          "hits": 580,
+          "recall7": 0.7187112763320942
+        },
+        {
+          "product": "ind_tjcr_fin_ult1",
+          "acquired": 4100,
+          "hits": 4065,
+          "recall7": 0.9914634146341463
+        },
+        {
+          "product": "ind_valo_fin_ult1",
+          "acquired": 128,
+          "hits": 53,
+          "recall7": 0.4140625
+        },
+        {
+          "product": "ind_viv_fin_ult1",
+          "acquired": 3,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_nomina_ult1",
+          "acquired": 3790,
+          "hits": 3754,
+          "recall7": 0.9905013192612138
+        },
+        {
+          "product": "ind_nom_pens_ult1",
+          "acquired": 4424,
+          "hits": 4411,
+          "recall7": 0.9970614828209765
+        },
+        {
+          "product": "ind_recibo_ult1",
+          "acquired": 9799,
+          "hits": 9799,
+          "recall7": 1.0
+        }
+      ]
+    }
+  },
+  "test": {
+    "global": {
+      "map7": 0.6431269641967399,
+      "map7_all": 0.019345937117359952,
+      "recall7": 0.9614600896860989,
+      "hit_rate7": 0.9648430493273542,
+      "coverage7": 0.8333333333333334,
+      "clients": 926663,
+      "adjacent_clients": 926663,
+      "buyers": 27875,
+      "buy_rate": 0.030081054277552897,
+      "per_product": [
+        {
+          "product": "ind_ahor_fin_ult1",
+          "acquired": 1,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_aval_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_cco_fin_ult1",
+          "acquired": 3854,
+          "hits": 3854,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_cder_fin_ult1",
+          "acquired": 5,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_cno_fin_ult1",
+          "acquired": 2346,
+          "hits": 2346,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_ctju_fin_ult1",
+          "acquired": 40,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_ctma_fin_ult1",
+          "acquired": 512,
+          "hits": 13,
+          "recall7": 0.025390625
+        },
+        {
+          "product": "ind_ctop_fin_ult1",
+          "acquired": 226,
+          "hits": 50,
+          "recall7": 0.22123893805309736
+        },
+        {
+          "product": "ind_ctpp_fin_ult1",
+          "acquired": 131,
+          "hits": 5,
+          "recall7": 0.03816793893129771
+        },
+        {
+          "product": "ind_deco_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_deme_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_dela_fin_ult1",
+          "acquired": 46,
+          "hits": 43,
+          "recall7": 0.9347826086956522
+        },
+        {
+          "product": "ind_ecue_fin_ult1",
+          "acquired": 2709,
+          "hits": 2709,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_fond_fin_ult1",
+          "acquired": 60,
+          "hits": 5,
+          "recall7": 0.08333333333333333
+        },
+        {
+          "product": "ind_hip_fin_ult1",
+          "acquired": 3,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_plan_fin_ult1",
+          "acquired": 22,
+          "hits": 1,
+          "recall7": 0.045454545454545456
+        },
+        {
+          "product": "ind_pres_fin_ult1",
+          "acquired": 7,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_reca_fin_ult1",
+          "acquired": 279,
+          "hits": 163,
+          "recall7": 0.5842293906810035
+        },
+        {
+          "product": "ind_tjcr_fin_ult1",
+          "acquired": 4248,
+          "hits": 4248,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_valo_fin_ult1",
+          "acquired": 183,
+          "hits": 51,
+          "recall7": 0.2786885245901639
+        },
+        {
+          "product": "ind_viv_fin_ult1",
+          "acquired": 7,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_nomina_ult1",
+          "acquired": 5488,
+          "hits": 5488,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_nom_pens_ult1",
+          "acquired": 5513,
+          "hits": 5513,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_recibo_ult1",
+          "acquired": 10163,
+          "hits": 10163,
+          "recall7": 1.0
+        }
+      ]
+    },
+    "segment": {
+      "map7": 0.6579115823190261,
+      "map7_all": 0.019790674017569336,
+      "recall7": 0.9633165919282511,
+      "hit_rate7": 0.9666726457399103,
+      "coverage7": 0.9166666666666666,
+      "clients": 926663,
+      "adjacent_clients": 926663,
+      "buyers": 27875,
+      "buy_rate": 0.030081054277552897,
+      "per_product": [
+        {
+          "product": "ind_ahor_fin_ult1",
+          "acquired": 1,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_aval_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_cco_fin_ult1",
+          "acquired": 3854,
+          "hits": 3854,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_cder_fin_ult1",
+          "acquired": 5,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_cno_fin_ult1",
+          "acquired": 2346,
+          "hits": 2342,
+          "recall7": 0.9982949701619779
+        },
+        {
+          "product": "ind_ctju_fin_ult1",
+          "acquired": 40,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_ctma_fin_ult1",
+          "acquired": 512,
+          "hits": 5,
+          "recall7": 0.009765625
+        },
+        {
+          "product": "ind_ctop_fin_ult1",
+          "acquired": 226,
+          "hits": 55,
+          "recall7": 0.24336283185840707
+        },
+        {
+          "product": "ind_ctpp_fin_ult1",
+          "acquired": 131,
+          "hits": 14,
+          "recall7": 0.10687022900763359
+        },
+        {
+          "product": "ind_deco_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_deme_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_dela_fin_ult1",
+          "acquired": 46,
+          "hits": 43,
+          "recall7": 0.9347826086956522
+        },
+        {
+          "product": "ind_ecue_fin_ult1",
+          "acquired": 2709,
+          "hits": 2709,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_fond_fin_ult1",
+          "acquired": 60,
+          "hits": 13,
+          "recall7": 0.21666666666666667
+        },
+        {
+          "product": "ind_hip_fin_ult1",
+          "acquired": 3,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_plan_fin_ult1",
+          "acquired": 22,
+          "hits": 1,
+          "recall7": 0.045454545454545456
+        },
+        {
+          "product": "ind_pres_fin_ult1",
+          "acquired": 7,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_reca_fin_ult1",
+          "acquired": 279,
+          "hits": 182,
+          "recall7": 0.6523297491039427
+        },
+        {
+          "product": "ind_tjcr_fin_ult1",
+          "acquired": 4248,
+          "hits": 4248,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_valo_fin_ult1",
+          "acquired": 183,
+          "hits": 73,
+          "recall7": 0.3989071038251366
+        },
+        {
+          "product": "ind_viv_fin_ult1",
+          "acquired": 7,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_nomina_ult1",
+          "acquired": 5488,
+          "hits": 5488,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_nom_pens_ult1",
+          "acquired": 5513,
+          "hits": 5513,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_recibo_ult1",
+          "acquired": 10163,
+          "hits": 10163,
+          "recall7": 1.0
+        }
+      ]
+    },
+    "model": {
+      "map7": 0.8320510641326784,
+      "map7_all": 0.025028973221870743,
+      "recall7": 0.9829937219730943,
+      "hit_rate7": 0.9849686098654709,
+      "coverage7": 0.9166666666666666,
+      "clients": 926663,
+      "adjacent_clients": 926663,
+      "buyers": 27875,
+      "buy_rate": 0.030081054277552897,
+      "per_product": [
+        {
+          "product": "ind_ahor_fin_ult1",
+          "acquired": 1,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_aval_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_cco_fin_ult1",
+          "acquired": 3854,
+          "hits": 3854,
+          "recall7": 1.0
+        },
+        {
+          "product": "ind_cder_fin_ult1",
+          "acquired": 5,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_cno_fin_ult1",
+          "acquired": 2346,
+          "hits": 2323,
+          "recall7": 0.9901960784313726
+        },
+        {
+          "product": "ind_ctju_fin_ult1",
+          "acquired": 40,
+          "hits": 14,
+          "recall7": 0.35
+        },
+        {
+          "product": "ind_ctma_fin_ult1",
+          "acquired": 512,
+          "hits": 471,
+          "recall7": 0.919921875
+        },
+        {
+          "product": "ind_ctop_fin_ult1",
+          "acquired": 226,
+          "hits": 200,
+          "recall7": 0.8849557522123894
+        },
+        {
+          "product": "ind_ctpp_fin_ult1",
+          "acquired": 131,
+          "hits": 70,
+          "recall7": 0.5343511450381679
+        },
+        {
+          "product": "ind_deco_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_deme_fin_ult1",
+          "acquired": 0,
+          "hits": 0,
+          "recall7": null
+        },
+        {
+          "product": "ind_dela_fin_ult1",
+          "acquired": 46,
+          "hits": 45,
+          "recall7": 0.9782608695652174
+        },
+        {
+          "product": "ind_ecue_fin_ult1",
+          "acquired": 2709,
+          "hits": 2679,
+          "recall7": 0.9889258028792912
+        },
+        {
+          "product": "ind_fond_fin_ult1",
+          "acquired": 60,
+          "hits": 27,
+          "recall7": 0.45
+        },
+        {
+          "product": "ind_hip_fin_ult1",
+          "acquired": 3,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_plan_fin_ult1",
+          "acquired": 22,
+          "hits": 3,
+          "recall7": 0.13636363636363635
+        },
+        {
+          "product": "ind_pres_fin_ult1",
+          "acquired": 7,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_reca_fin_ult1",
+          "acquired": 279,
+          "hits": 196,
+          "recall7": 0.7025089605734767
+        },
+        {
+          "product": "ind_tjcr_fin_ult1",
+          "acquired": 4248,
+          "hits": 4200,
+          "recall7": 0.9887005649717514
+        },
+        {
+          "product": "ind_valo_fin_ult1",
+          "acquired": 183,
+          "hits": 82,
+          "recall7": 0.44808743169398907
+        },
+        {
+          "product": "ind_viv_fin_ult1",
+          "acquired": 7,
+          "hits": 0,
+          "recall7": 0.0
+        },
+        {
+          "product": "ind_nomina_ult1",
+          "acquired": 5488,
+          "hits": 5452,
+          "recall7": 0.9934402332361516
+        },
+        {
+          "product": "ind_nom_pens_ult1",
+          "acquired": 5513,
+          "hits": 5500,
+          "recall7": 0.9976419372392527
+        },
+        {
+          "product": "ind_recibo_ult1",
+          "acquired": 10163,
+          "hits": 10163,
+          "recall7": 1.0
+        }
+      ]
+    }
+  }
+}
