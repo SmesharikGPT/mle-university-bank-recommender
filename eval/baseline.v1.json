@@ -1,0 +1,32 @@
+{
+  "version": "global-popularity-pre-validation-v1",
+  "data_sha256": "51f919f6cc7145b214010895b303c0e76070cc947112cb3d31d060c23cc29c98",
+  "target_from": "2015-02",
+  "target_through": "2016-03",
+  "product_counts": {
+    "ind_ahor_fin_ult1": 1,
+    "ind_aval_fin_ult1": 4,
+    "ind_cco_fin_ult1": 61196,
+    "ind_cder_fin_ult1": 126,
+    "ind_cno_fin_ult1": 32371,
+    "ind_ctju_fin_ult1": 402,
+    "ind_ctma_fin_ult1": 5746,
+    "ind_ctop_fin_ult1": 3403,
+    "ind_ctpp_fin_ult1": 2126,
+    "ind_deco_fin_ult1": 3059,
+    "ind_deme_fin_ult1": 250,
+    "ind_dela_fin_ult1": 12513,
+    "ind_ecue_fin_ult1": 21403,
+    "ind_fond_fin_ult1": 3549,
+    "ind_hip_fin_ult1": 67,
+    "ind_plan_fin_ult1": 575,
+    "ind_pres_fin_ult1": 136,
+    "ind_reca_fin_ult1": 8143,
+    "ind_tjcr_fin_ult1": 60770,
+    "ind_valo_fin_ult1": 4537,
+    "ind_viv_fin_ult1": 60,
+    "ind_nomina_ult1": 64475,
+    "ind_nom_pens_ult1": 74772,
+    "ind_recibo_ult1": 133159
+  }
+}

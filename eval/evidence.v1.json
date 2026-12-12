@@ -1,0 +1,183 @@
+{
+  "eval_version": "v1",
+  "eval_sha256": "5b7db742bb490577f30d34cce7c0bc11631b1fcf7f7d3e82c29da16bf10ccd84",
+  "model_version": "catboost-2016-04-51f919f6cc71-v2",
+  "model_sha256": "193a790f7cb189ebae4c8184dc58dbdecd303f207a7596ed366e4fcb236952c8",
+  "baseline_version": "global-popularity-pre-validation-v1",
+  "baseline_sha256": "77251b0ea02573471d9b87ea20c14b82f04a8e4ab7378213c74bd059dad63c8f",
+  "threshold": 0.3333333333333333,
+  "regular": {
+    "metrics": {
+      "baseline": {
+        "map7": 0.4895833333333333,
+        "recall7": 0.75,
+        "hit_rate7": 0.75,
+        "ranking_cases": 8,
+        "boundary_cases": 3,
+        "invalid_cases": 4,
+        "contract_cases": 15,
+        "contract_passed": 15
+      },
+      "candidate": {
+        "map7": 0.6220238095238095,
+        "recall7": 0.8125,
+        "hit_rate7": 0.875,
+        "ranking_cases": 8,
+        "boundary_cases": 3,
+        "invalid_cases": 4,
+        "contract_cases": 15,
+        "contract_passed": 15
+      }
+    },
+    "gate": {
+      "passed": true,
+      "status": "passed",
+      "metric": "map7",
+      "map7": 0.6220238095238095,
+      "threshold": 0.3333333333333333,
+      "checks": {
+        "minimum_map7": true,
+        "contracts": true,
+        "regular_run": true
+      },
+      "eval_version": "v1",
+      "eval_sha256": "5b7db742bb490577f30d34cce7c0bc11631b1fcf7f7d3e82c29da16bf10ccd84",
+      "model_version": "catboost-2016-04-51f919f6cc71-v2",
+      "model_sha256": "193a790f7cb189ebae4c8184dc58dbdecd303f207a7596ed366e4fcb236952c8",
+      "negative_control": false
+    },
+    "gate_exit_code": 0
+  },
+  "negative_control": {
+    "method": "Обратное ранжирование CatBoost по оценке 1 − score",
+    "metrics": {
+      "baseline": {
+        "map7": 0.4895833333333333,
+        "recall7": 0.75,
+        "hit_rate7": 0.75,
+        "ranking_cases": 8,
+        "boundary_cases": 3,
+        "invalid_cases": 4,
+        "contract_cases": 15,
+        "contract_passed": 15
+      },
+      "candidate": {
+        "map7": 0.03125,
+        "recall7": 0.125,
+        "hit_rate7": 0.125,
+        "ranking_cases": 8,
+        "boundary_cases": 3,
+        "invalid_cases": 4,
+        "contract_cases": 15,
+        "contract_passed": 15
+      }
+    },
+    "gate": {
+      "passed": false,
+      "status": "blocked",
+      "metric": "map7",
+      "map7": 0.03125,
+      "threshold": 0.3333333333333333,
+      "checks": {
+        "minimum_map7": false,
+        "contracts": true,
+        "regular_run": false
+      },
+      "eval_version": "v1",
+      "eval_sha256": "5b7db742bb490577f30d34cce7c0bc11631b1fcf7f7d3e82c29da16bf10ccd84",
+      "model_version": "catboost-2016-04-51f919f6cc71-v2",
+      "model_sha256": "193a790f7cb189ebae4c8184dc58dbdecd303f207a7596ed366e4fcb236952c8",
+      "negative_control": true
+    },
+    "gate_exit_code": 2
+  },
+  "error_examples": [
+    {
+      "id": "investment-interest",
+      "category": "ranking",
+      "scenario": "Клиент премиум-сегмента с депозитом и инвестиционным сценарием",
+      "expected": {
+        "status": 200,
+        "relevant_products": [
+          "ind_fond_fin_ult1",
+          "ind_valo_fin_ult1"
+        ]
+      },
+      "baseline": {
+        "status": 200,
+        "contract_ok": true,
+        "recommendations": [
+          "ind_nom_pens_ult1",
+          "ind_nomina_ult1",
+          "ind_tjcr_fin_ult1",
+          "ind_cno_fin_ult1",
+          "ind_ecue_fin_ult1",
+          "ind_reca_fin_ult1",
+          "ind_ctma_fin_ult1"
+        ],
+        "ap7": 0.0,
+        "recall7": 0.0,
+        "hit7": false
+      },
+      "candidate": {
+        "status": 200,
+        "contract_ok": true,
+        "recommendations": [
+          "ind_tjcr_fin_ult1",
+          "ind_ecue_fin_ult1",
+          "ind_nomina_ult1",
+          "ind_nom_pens_ult1",
+          "ind_ctop_fin_ult1",
+          "ind_fond_fin_ult1",
+          "ind_cno_fin_ult1"
+        ],
+        "ap7": 0.08333333333333333,
+        "recall7": 0.5,
+        "hit7": true
+      }
+    },
+    {
+      "id": "mortgage-interest",
+      "category": "ranking",
+      "scenario": "Клиент с портфелем повседневных продуктов, ипотечный сценарий",
+      "expected": {
+        "status": 200,
+        "relevant_products": [
+          "ind_hip_fin_ult1"
+        ]
+      },
+      "baseline": {
+        "status": 200,
+        "contract_ok": true,
+        "recommendations": [
+          "ind_nom_pens_ult1",
+          "ind_nomina_ult1",
+          "ind_cno_fin_ult1",
+          "ind_ecue_fin_ult1",
+          "ind_dela_fin_ult1",
+          "ind_reca_fin_ult1",
+          "ind_ctma_fin_ult1"
+        ],
+        "ap7": 0.0,
+        "recall7": 0.0,
+        "hit7": false
+      },
+      "candidate": {
+        "status": 200,
+        "contract_ok": true,
+        "recommendations": [
+          "ind_nom_pens_ult1",
+          "ind_nomina_ult1",
+          "ind_cno_fin_ult1",
+          "ind_ecue_fin_ult1",
+          "ind_reca_fin_ult1",
+          "ind_valo_fin_ult1",
+          "ind_ctop_fin_ult1"
+        ],
+        "ap7": 0.0,
+        "recall7": 0.0,
+        "hit7": false
+      }
+    }
+  ]
+}

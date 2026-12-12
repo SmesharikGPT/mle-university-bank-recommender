@@ -1,5 +1,7 @@
 * text=auto
 *.sh text eol=lf
 *.bin binary
+eval/*.jsonl text eol=lf
+eval/*.json text eol=lf
 # Сохраняем байты отчётов для сверки с артефактами MLflow.
 reports/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
