@@ -1,4 +1,5 @@
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
@@ -91,7 +92,7 @@ def collect_training(snapshots, months):
 
 def _fit_estimators(snapshots, months, source_hash):
     features, classes, global_counts, segment_counts = collect_training(snapshots, months)
-    version = f"catboost-{months[-1]}-{source_hash[:12]}-v1"
+    version = f"catboost-{months[-1]}-{source_hash[:12]}-v2"
     print(f"Обучение CatBoost: {len(classes):,} строк по {months[-1]}", flush=True)
     estimator = CatBoostClassifier(
         **MODEL_PARAMS,
@@ -176,17 +177,27 @@ def evaluate_model(model, snapshots, target_month):
     return _evaluate({"model": model}, snapshots, target_month)["model"]
 
 
-def _log_mlflow(tracking_uri, report, output_path, report_path):
+def _log_mlflow(tracking_uri, report, output_path, report_path, eda_path=None):
     import mlflow
+
+    if eda_path is not None:
+        eda_report = json.loads(Path(eda_path).read_text(encoding="utf-8"))
+        if eda_report["sha256"] != report["sha256"]:
+            raise ValueError("EDA и обучение выполнены по разным CSV")
 
     mlflow.set_tracking_uri(tracking_uri)
     mlflow.set_experiment("bank-product-recommender")
-    with mlflow.start_run(run_name=report["version"]):
+    with mlflow.start_run(run_name=report["version"]) as run:
         mlflow.log_params({
             **MODEL_PARAMS,
             "monthly_limit": MONTHLY_LIMIT,
+            "segment_prior": SEGMENT_PRIOR,
+            "top_k": TOP_K,
+            "fit_end": report["fit_end"],
             "validation_month": report["validation_month"],
             "test_month": report["test_month"],
+            "validation_train_rows": report["parameters"]["validation_train_rows"],
+            "final_train_rows": report["parameters"]["final_train_rows"],
             "data_sha256": report["sha256"],
         })
         for split in ("validation", "test"):
@@ -198,9 +209,12 @@ def _log_mlflow(tracking_uri, report, output_path, report_path):
                 })
         mlflow.log_artifact(str(output_path), artifact_path="model")
         mlflow.log_artifact(str(report_path), artifact_path="reports")
+        if eda_path is not None:
+            mlflow.log_artifact(str(eda_path), artifact_path="reports")
+    print(f"Эксперимент записан в MLflow: {run.info.run_id}")
 
 
-def run(snapshots, validation_month, test_month, output_path, report_path, tracking_uri=None):
+def run(snapshots, validation_month, test_month, output_path, report_path, tracking_uri=None, *, eda_path=None):
     source = metadata(snapshots)
     months = adjacent_targets(source["dates"])
     if validation_month not in months or test_month not in months or validation_month >= test_month:
@@ -240,7 +254,7 @@ def run(snapshots, validation_month, test_month, output_path, report_path, track
     }
     write_json(report_path, report)
     if tracking_uri:
-        _log_mlflow(tracking_uri, report, output_path, report_path)
+        _log_mlflow(tracking_uri, report, output_path, report_path, eda_path)
     return report
 
 
@@ -253,10 +267,14 @@ def main():
     parser.add_argument("--output", default="models/model.bin", help="Путь к модели")
     parser.add_argument("--report", default="reports/metrics.json", help="Путь к отчёту")
     parser.add_argument("--tracking-uri", help="Адрес сервера MLflow")
+    parser.add_argument("--eda-report", type=Path, help="Сохранить отчёт EDA в MLflow")
     args = parser.parse_args()
+    if args.eda_report and not args.tracking_uri:
+        parser.error("--eda-report используется вместе с --tracking-uri")
     snapshots = prepare_snapshots(args.data, args.cache_dir)
     result = run(
         snapshots, args.validation_month, args.test_month, args.output, args.report, args.tracking_uri,
+        eda_path=args.eda_report,
     )
     print(f"Модель {result['version']} сохранена в {args.output}")
     for split in ("validation", "test"):

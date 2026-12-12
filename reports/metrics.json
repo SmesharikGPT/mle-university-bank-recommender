@@ -1,6 +1,6 @@
 {
   "sha256": "51f919f6cc7145b214010895b303c0e76070cc947112cb3d31d060c23cc29c98",
-  "version": "catboost-2016-04-51f919f6cc71-v1",
+  "version": "catboost-2016-04-51f919f6cc71-v2",
   "fit_end": "2016-04",
   "validation_month": "2016-04",
   "test_month": "2016-05",
