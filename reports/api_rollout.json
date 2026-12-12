@@ -163,5 +163,38 @@
         "422": 3
       }
     }
-  ]
+  ],
+  "published_release": {
+    "checked_at_utc": "2026-12-12T17:51:43+00:00",
+    "release_id": "59762399a60f9063696c",
+    "manifest_sha256": "a9a17c6604e599919a3079021086bdccbd5349b8ee0e6029adc8632334d06ccb",
+    "deployed_model_sha256": "193a790f7cb189ebae4c8184dc58dbdecd303f207a7596ed366e4fcb236952c8",
+    "model_version": "catboost-2016-04-51f919f6cc71-v2",
+    "registry_uri": "models:/bank-reco-university-catboost/1",
+    "candidate_run_id": "6dfb5daf49624280aa33a6732bcfd160",
+    "BANK_RECO_MODEL_PATH": "/app/runtime/releases/59762399a60f9063696c/model.bin",
+    "checks": [
+      {
+        "case": "готовность",
+        "request_id": "2734c2347b9646aabe8ea739f54f0421",
+        "http_status": 200,
+        "input_bytes": 0,
+        "client_duration_ms": 31.829
+      },
+      {
+        "case": "версия",
+        "request_id": "b46235a1d98243d6a092820b5be80307",
+        "http_status": 200,
+        "input_bytes": 0,
+        "client_duration_ms": 3.899
+      },
+      {
+        "case": "один клиент",
+        "request_id": "a4017ec7d14e4078bb4468b43701e4c7",
+        "http_status": 200,
+        "input_bytes": 648,
+        "client_duration_ms": 28.803
+      }
+    ]
+  }
 }

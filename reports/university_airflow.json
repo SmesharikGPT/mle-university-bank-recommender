@@ -1,0 +1,189 @@
+{
+  "airflow_version": "3.2.2",
+  "dag_id": "bank_reco_release",
+  "git_commit": "a973083c73d40d4a6fb1dd4cbfbc43026420780a",
+  "dependencies": [
+    [
+      "prepare",
+      "evaluate"
+    ],
+    [
+      "evaluate",
+      "validate"
+    ],
+    [
+      "validate",
+      "publish"
+    ]
+  ],
+  "runs": [
+    {
+      "scenario": "normal",
+      "logical_date": "2026-01-02T00:00:00Z",
+      "run_id": "manual__2026-12-12T17:48:24.781775+00:00",
+      "dag_test_exit_code": 0,
+      "state": "success",
+      "tasks": {
+        "prepare": "success",
+        "evaluate": "success",
+        "validate": "success",
+        "publish": "success"
+      },
+      "task_times": {
+        "prepare": [
+          "2026-12-12T17:48:25.639945+00:00",
+          "2026-12-12T17:48:28.436904+00:00"
+        ],
+        "evaluate": [
+          "2026-12-12T17:48:28.550497+00:00",
+          "2026-12-12T17:48:33.337720+00:00"
+        ],
+        "validate": [
+          "2026-12-12T17:48:33.445249+00:00",
+          "2026-12-12T17:48:36.163793+00:00"
+        ],
+        "publish": [
+          "2026-12-12T17:48:36.339032+00:00",
+          "2026-12-12T17:48:39.992561+00:00"
+        ]
+      },
+      "gate": {
+        "passed": true,
+        "status": "passed",
+        "metric": "map7",
+        "map7": 0.6220238095238095,
+        "threshold": 0.3333333333333333,
+        "checks": {
+          "minimum_map7": true,
+          "contracts": true,
+          "regular_run": true
+        },
+        "eval_version": "v1",
+        "eval_sha256": "5b7db742bb490577f30d34cce7c0bc11631b1fcf7f7d3e82c29da16bf10ccd84",
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "model_sha256": "193a790f7cb189ebae4c8184dc58dbdecd303f207a7596ed366e4fcb236952c8",
+        "negative_control": false,
+        "evaluation_sha256": "23b5917b876e88ff8f16f897d1ef0f3c8fbca684ebf1e96bf9d75cafccc63c90"
+      },
+      "tracking": {
+        "experiment": "bank-reco-university-eval",
+        "baseline_run_id": "b817386f6bca4efb80480e6a9e142dde",
+        "candidate_run_id": "6dfb5daf49624280aa33a6732bcfd160"
+      }
+    },
+    {
+      "scenario": "blocked",
+      "logical_date": "2026-01-03T00:00:00Z",
+      "run_id": "manual__2026-12-12T17:48:57.747954+00:00",
+      "dag_test_exit_code": 1,
+      "state": "failed",
+      "tasks": {
+        "prepare": "success",
+        "evaluate": "success",
+        "validate": "failed",
+        "publish": "upstream_failed"
+      },
+      "task_times": {
+        "prepare": [
+          "2026-12-12T17:48:58.640246+00:00",
+          "2026-12-12T17:49:01.698321+00:00"
+        ],
+        "evaluate": [
+          "2026-12-12T17:49:01.915515+00:00",
+          "2026-12-12T17:49:05.945262+00:00"
+        ],
+        "validate": [
+          "2026-12-12T17:49:06.038019+00:00",
+          "2026-12-12T17:49:08.895896+00:00"
+        ],
+        "publish": [
+          "2026-12-12T17:49:08.913332+00:00",
+          "2026-12-12T17:49:08.913332+00:00"
+        ]
+      },
+      "gate": {
+        "passed": false,
+        "status": "blocked",
+        "metric": "map7",
+        "map7": 0.03125,
+        "threshold": 0.3333333333333333,
+        "checks": {
+          "minimum_map7": false,
+          "contracts": true,
+          "regular_run": false
+        },
+        "eval_version": "v1",
+        "eval_sha256": "5b7db742bb490577f30d34cce7c0bc11631b1fcf7f7d3e82c29da16bf10ccd84",
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "model_sha256": "193a790f7cb189ebae4c8184dc58dbdecd303f207a7596ed366e4fcb236952c8",
+        "negative_control": true,
+        "evaluation_sha256": "35109eabed275a57ac317fb0b7ffa408f8c914567d9fbcb961e58002744d13f7"
+      },
+      "tracking": {
+        "experiment": "bank-reco-university-eval",
+        "baseline_run_id": "151bc603cd834b7cba7844e7555e3bf0",
+        "candidate_run_id": "8ef5352d7eb24e2a8e4f57a1b904c015"
+      }
+    },
+    {
+      "scenario": "repeat",
+      "logical_date": "2026-01-04T00:00:00Z",
+      "run_id": "manual__2026-12-12T17:49:26.538297+00:00",
+      "dag_test_exit_code": 0,
+      "state": "success",
+      "tasks": {
+        "prepare": "success",
+        "evaluate": "success",
+        "validate": "success",
+        "publish": "success"
+      },
+      "task_times": {
+        "prepare": [
+          "2026-12-12T17:49:27.459478+00:00",
+          "2026-12-12T17:49:30.305766+00:00"
+        ],
+        "evaluate": [
+          "2026-12-12T17:49:30.446412+00:00",
+          "2026-12-12T17:49:34.153582+00:00"
+        ],
+        "validate": [
+          "2026-12-12T17:49:34.244671+00:00",
+          "2026-12-12T17:49:37.017853+00:00"
+        ],
+        "publish": [
+          "2026-12-12T17:49:37.114399+00:00",
+          "2026-12-12T17:49:40.743465+00:00"
+        ]
+      },
+      "gate": {
+        "passed": true,
+        "status": "passed",
+        "metric": "map7",
+        "map7": 0.6220238095238095,
+        "threshold": 0.3333333333333333,
+        "checks": {
+          "minimum_map7": true,
+          "contracts": true,
+          "regular_run": true
+        },
+        "eval_version": "v1",
+        "eval_sha256": "5b7db742bb490577f30d34cce7c0bc11631b1fcf7f7d3e82c29da16bf10ccd84",
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "model_sha256": "193a790f7cb189ebae4c8184dc58dbdecd303f207a7596ed366e4fcb236952c8",
+        "negative_control": false,
+        "evaluation_sha256": "23b5917b876e88ff8f16f897d1ef0f3c8fbca684ebf1e96bf9d75cafccc63c90"
+      },
+      "tracking": {
+        "experiment": "bank-reco-university-eval",
+        "baseline_run_id": "b817386f6bca4efb80480e6a9e142dde",
+        "candidate_run_id": "6dfb5daf49624280aa33a6732bcfd160"
+      }
+    }
+  ],
+  "release_id": "59762399a60f9063696c",
+  "release_model_sha256": "193a790f7cb189ebae4c8184dc58dbdecd303f207a7596ed366e4fcb236952c8",
+  "release_manifest_sha256": "a9a17c6604e599919a3079021086bdccbd5349b8ee0e6029adc8632334d06ccb",
+  "registry_versions_after_first_publish": 1,
+  "registry_versions_after_block_and_repeat": 1,
+  "same_release_on_repeat": true
+}

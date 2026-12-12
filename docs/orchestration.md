@@ -52,6 +52,16 @@ docker compose -f compose.airflow.yaml run --rm airflow dags test bank_reco_rele
 docker compose -f compose.airflow.yaml run --rm airflow tasks states-for-dag-run bank_reco_release 2026-01-03T00:00:00Z -o json
 ```
 
+Три сценария можно выполнить одной командой из окружения с `requirements-pipeline.txt`.
+
+```bash
+python -m scripts.verify_orchestration --output runtime/orchestration-proof
+```
+
+Сценарий считывает итоговые состояния задач из базы Airflow, проверяет повторное использование версии и скачивает артефакты кандидата из MLflow для сверки. Команда берёт версию кода из текущего Git-коммита. На GitHub этот же сценарий запускает ручной процесс [«Проверка Airflow и Registry»](https://github.com/SmesharikGPT/mle-university-bank-recommender/actions/workflows/orchestration.yml).
+
+В университетской проверке зарегистрирована версия `models:/bank-reco-university-catboost/1`. Прошедший и повторный запуски создали один общий выпуск `59762399a60f9063696c`. Проверка отрицательного контроля дошла до `validate` и остановила публикацию. [Запуск в GitHub Actions](https://github.com/SmesharikGPT/mle-university-bank-recommender/actions/runs/49005680365) · [Статусы Airflow](../reports/university_airflow.json) · [Данные MLflow](../reports/university_mlflow.json) · [Манифест](../reports/university_release.json)
+
 Если Docker сообщает об ошибке доступа к `runtime/`, сначала проверьте `AIRFLOW_UID` и владельца каталога. При проблеме соединения с MLflow посмотрите журнал и состояние сервиса. При недоступном порте 5505 поменяйте `BANK_RECO_ORCHESTRATION_MLFLOW_PORT` в своём окружении.
 
 ```bash

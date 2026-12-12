@@ -1,0 +1,15 @@
+{
+  "release_id": "59762399a60f9063696c",
+  "model_version": "catboost-2016-04-51f919f6cc71-v2",
+  "model_sha256": "193a790f7cb189ebae4c8184dc58dbdecd303f207a7596ed366e4fcb236952c8",
+  "eval_sha256": "5b7db742bb490577f30d34cce7c0bc11631b1fcf7f7d3e82c29da16bf10ccd84",
+  "git_commit": "a973083c73d40d4a6fb1dd4cbfbc43026420780a",
+  "source_sha256": "80e8c43735771d8ae3721c0c1a0f6850d7869ef492a6002ecbfd3c9ca7f3f552",
+  "preprocessing_version": "6fbf2e31d596f06ae6cbef38725e975db49db41b00ce8b462fa44622a643fdb9",
+  "map7": 0.6220238095238095,
+  "threshold": 0.3333333333333333,
+  "experiment": "bank-reco-university-eval",
+  "baseline_run_id": "b817386f6bca4efb80480e6a9e142dde",
+  "candidate_run_id": "6dfb5daf49624280aa33a6732bcfd160",
+  "registry_uri": "models:/bank-reco-university-catboost/1"
+}
