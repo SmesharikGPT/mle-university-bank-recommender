@@ -6,7 +6,6 @@ import shutil
 import tempfile
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 from bank_reco.features import (
@@ -16,7 +15,7 @@ from bank_reco.features import (
 
 DATA_DEFAULT = Path("data/train_ver2.csv")
 CACHE_DEFAULT = Path("work/snapshots")
-CACHE_VERSION = 1
+CACHE_VERSION = 2
 CUSTOMER = "ncodpers"
 DATE = "fecha_dato"
 PRODUCT_COLUMNS = list(PRODUCTS)
@@ -38,6 +37,17 @@ def _read_month_shards(shards):
     for column in PROFILE_CATEGORICAL:
         snapshot[column] = snapshot[column].astype("category")
     return snapshot.set_index(CUSTOMER).sort_index()
+
+
+def parse_product_flags(values):
+    """Преобразовать 0 и 1, сохранив пропуски отдельно от статусов продукта."""
+    normalized = values.astype("string").str.strip()
+    normalized = normalized.mask(normalized.eq(""))
+    numeric = pd.to_numeric(normalized, errors="coerce")
+    invalid = normalized.notna() & ~numeric.isin((0, 1))
+    if invalid.any():
+        raise ValueError(f"{values.name}: недопустимых статусов продукта — {invalid.sum()}. Ожидаются 0, 1 или пропуск.")
+    return numeric.fillna(-1).astype("int8")
 
 
 def _write_snapshots(path, output, digest):
@@ -69,12 +79,7 @@ def _write_snapshots(path, output, digest):
         for column in PROFILE_CATEGORICAL:
             snapshot[column] = clean_category(frame[column])
         for column in PRODUCTS:
-            values = frame[column]
-            snapshot[column] = np.select(
-                (values.isin(("0", "0.0")), values.isin(("1", "1.0"))),
-                (0, 1),
-                default=-1,
-            ).astype("int8")
+            snapshot[column] = parse_product_flags(frame[column])
 
         for date, part in snapshot.groupby(frame[DATE], sort=False):
             month = date[:7]

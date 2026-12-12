@@ -36,7 +36,7 @@ MISSING_CATEGORY = "__missing__"
 
 
 def clean_category(values):
-    cleaned = values.astype("str").str.strip()
+    cleaned = values.astype("string").str.strip()
     return cleaned.mask(cleaned.eq("")).fillna(MISSING_CATEGORY)
 
 

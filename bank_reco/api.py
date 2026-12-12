@@ -52,7 +52,8 @@ for product in PRODUCTS:
 
 Flag = Annotated[int, Field(ge=0, le=1)]
 Category = Annotated[str, Field(max_length=128)]
-Tenure = Annotated[float, Field(ge=0, le=float(np.finfo(np.float32).max))]
+MAX_TENURE = float(np.finfo(np.float32).max)
+Tenure = Annotated[int, Field(ge=0, le=int(MAX_TENURE))] | Annotated[float, Field(ge=0, le=MAX_TENURE)]
 
 
 class Profile(BaseModel):

@@ -96,11 +96,22 @@ def retrain(args: argparse.Namespace) -> None:
         raise ValueError("Модель-кандидат обучена с использованием тестового месяца.")
 
     training = json.loads((run_dir / "training.json").read_text(encoding="utf-8"))
+    if (
+        training["version"] != challenger.version
+        or training["fit_end"] != challenger.fit_end
+        or training["test_month"] != args.test_month
+    ):
+        raise ValueError("Отчёт обучения не соответствует сохранённому кандидату или тестовому месяцу.")
     snapshots = prepare_snapshots(args.data, args.cache_dir)
     if metadata(snapshots)["sha256"] != training["sha256"]:
         raise ValueError("Исходные данные изменились во время обучения. Повторите запуск.")
+
     incumbent_map7 = metric_value(str(evaluate_model(incumbent, snapshots, args.test_month)["map7"]))
-    challenger_map7 = metric_value(str(training["test"]["model"]["map7"]))
+    challenger_map7 = metric_value(str(evaluate_model(challenger, snapshots, args.test_month)["map7"]))
+    reported_map7 = metric_value(str(training["test"]["model"]["map7"]))
+    if not math.isclose(challenger_map7, reported_map7, rel_tol=0.0, abs_tol=1e-12):
+        raise ValueError("Значение MAP@7 сохранённого кандидата расходится с отчётом обучения.")
+
     gain = challenger_map7 - incumbent_map7
     passed = gain > 0 and gain >= args.min_gain
 
@@ -126,6 +137,7 @@ def retrain(args: argparse.Namespace) -> None:
     print(f"MAP@7 за {args.test_month}. Текущая модель {incumbent_map7:.4f}, кандидат {challenger_map7:.4f}.")
     if promoted:
         print(f"Новая модель сохранена в {args.production_model}.")
+        print(f"Перезапустите API и проверьте версию {challenger.version} в /health/ready.")
     elif passed:
         print("Кандидат прошёл проверку качества. Флаг --promote требуется для замены модели.")
     else:
