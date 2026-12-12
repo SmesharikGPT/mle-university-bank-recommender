@@ -1,0 +1,13 @@
+FROM apache/airflow:slim-3.2.2-python3.13
+
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 git \
+    && rm -rf /var/lib/apt/lists/* \
+    && install -d -o airflow -g 0 -m 0775 /opt/airflow/state /opt/airflow/mlflow
+
+COPY --chown=airflow:0 requirements-api.txt requirements-checks.txt requirements-pipeline.txt /tmp/dependencies/
+
+USER airflow
+RUN python -m venv /home/airflow/pipeline-venv \
+    && /home/airflow/pipeline-venv/bin/python -m pip install --no-cache-dir -r /tmp/dependencies/requirements-pipeline.txt

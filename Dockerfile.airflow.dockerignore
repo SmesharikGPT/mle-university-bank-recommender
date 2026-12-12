@@ -1,0 +1,5 @@
+*
+!Dockerfile.airflow
+!requirements-api.txt
+!requirements-checks.txt
+!requirements-pipeline.txt

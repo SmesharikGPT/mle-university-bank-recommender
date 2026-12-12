@@ -1,0 +1,70 @@
+name: bank-reco-university-orchestration
+
+x-image: &orchestration-image
+  image: bank-reco-university:airflow-3.2.2
+  build:
+    context: .
+    dockerfile: Dockerfile.airflow
+
+services:
+  mlflow:
+    <<: *orchestration-image
+    entrypoint: ["/home/airflow/pipeline-venv/bin/mlflow"]
+    command:
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --workers
+      - "1"
+      - --allowed-hosts
+      - "mlflow:5000,127.0.0.1:*,localhost:*"
+      - --backend-store-uri
+      - sqlite:///mlflow.db
+      - --serve-artifacts
+      - --artifacts-destination
+      - ./artifacts
+    working_dir: /opt/airflow/mlflow
+    environment:
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+    ports:
+      - "127.0.0.1:${BANK_RECO_ORCHESTRATION_MLFLOW_PORT:-5505}:5000"
+    volumes:
+      - mlflow-state:/opt/airflow/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  airflow:
+    <<: *orchestration-image
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    user: "${AIRFLOW_UID:-50000}:0"
+    working_dir: /project
+    environment:
+      AIRFLOW_HOME: /opt/airflow/state
+      AIRFLOW__CORE__DAGS_FOLDER: /project/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/state/airflow.db
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "True"
+      BANK_RECO_CODE_COMMIT: ${BANK_RECO_CODE_COMMIT:-}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: /project
+    volumes:
+      - .:/project:ro
+      - ./runtime:/project/runtime
+      - airflow-state:/opt/airflow/state
+
+volumes:
+  mlflow-state:
+  airflow-state:

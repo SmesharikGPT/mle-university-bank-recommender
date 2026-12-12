@@ -9,9 +9,9 @@ groups:
 
       - alert: BankRecoHighErrorRate
         expr: >-
-          sum(increase(bank_reco_http_requests_total{endpoint="/recommend",status_class="5xx"}[5m]))
-          / clamp_min(sum(increase(bank_reco_http_requests_total{endpoint="/recommend"}[5m])), 1) > 0.05
-          and sum(increase(bank_reco_http_requests_total{endpoint="/recommend"}[5m])) >= 20
+          sum(increase(bank_reco_http_requests_total{endpoint=~"/predict|/recommend",status_class="5xx"}[5m]))
+          / clamp_min(sum(increase(bank_reco_http_requests_total{endpoint=~"/predict|/recommend"}[5m])), 1) > 0.05
+          and sum(increase(bank_reco_http_requests_total{endpoint=~"/predict|/recommend"}[5m])) >= 20
         for: 5m
         annotations:
           summary: Доля ответов 5xx превышает 5 процентов
