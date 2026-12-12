@@ -1,0 +1,486 @@
+{
+  "measured_at_utc": "2026-12-12T17:39:30+00:00",
+  "api_version": "2.0.0",
+  "model_version": "catboost-2016-04-51f919f6cc71-v2",
+  "resources": {
+    "image_reference": "mle-university-bank-recommender:2.0.0",
+    "image_id": "sha256:b966faaf45dd3bce96a5b3a62c167d782063113a5a74e6c6700a2a411986f47a",
+    "cpu_limit_cores": 2.0,
+    "memory_limit_bytes": 536870912,
+    "post_smoke_snapshot": {
+      "cpu_percent": "0.24%",
+      "memory": "78.79MiB / 512MiB"
+    }
+  },
+  "summary": {
+    "http_status_counts": {
+      "200": 14,
+      "413": 1,
+      "415": 1,
+      "422": 3
+    },
+    "successful_single_client_http_ms": {
+      "count": 10,
+      "p50": 25.042,
+      "p95": 41.918
+    },
+    "successful_single_client_inference_ms": {
+      "count": 10,
+      "p50": 18.147,
+      "p95": 32.111
+    }
+  },
+  "requests": [
+    {
+      "case": "готовность",
+      "request_id": "e79be8f06cd44b9290e44a206772c430",
+      "http_status": 200,
+      "input_bytes": 0,
+      "client_duration_ms": 4.42,
+      "log": {
+        "event": "request",
+        "request_id": "e79be8f06cd44b9290e44a206772c430",
+        "method": "GET",
+        "route": "/health",
+        "status": 200,
+        "duration_ms": 1.16,
+        "inference_ms": null,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 0,
+        "batch_size": null,
+        "top_k": null,
+        "result_count": null,
+        "empty_count": null,
+        "error_type": null
+      }
+    },
+    {
+      "case": "версия",
+      "request_id": "c685bd28075544088fbd8de5d093c859",
+      "http_status": 200,
+      "input_bytes": 0,
+      "client_duration_ms": 4.445,
+      "log": {
+        "event": "request",
+        "request_id": "c685bd28075544088fbd8de5d093c859",
+        "method": "GET",
+        "route": "/version",
+        "status": 200,
+        "duration_ms": 1.335,
+        "inference_ms": null,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 0,
+        "batch_size": null,
+        "top_k": null,
+        "result_count": null,
+        "empty_count": null,
+        "error_type": null
+      }
+    },
+    {
+      "case": "один клиент",
+      "request_id": "687d334fe9d9490d9250da8007a0f2fb",
+      "http_status": 200,
+      "input_bytes": 648,
+      "client_duration_ms": 24.393,
+      "log": {
+        "event": "request",
+        "request_id": "687d334fe9d9490d9250da8007a0f2fb",
+        "method": "POST",
+        "route": "/predict",
+        "status": 200,
+        "duration_ms": 21.272,
+        "inference_ms": 17.948,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 648,
+        "batch_size": 1,
+        "top_k": 3,
+        "result_count": 3,
+        "empty_count": 0,
+        "error_type": null
+      }
+    },
+    {
+      "case": "один клиент",
+      "request_id": "d36395c163314ed8a2b05b6f04c045af",
+      "http_status": 200,
+      "input_bytes": 648,
+      "client_duration_ms": 25.615,
+      "log": {
+        "event": "request",
+        "request_id": "d36395c163314ed8a2b05b6f04c045af",
+        "method": "POST",
+        "route": "/predict",
+        "status": 200,
+        "duration_ms": 22.13,
+        "inference_ms": 18.204,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 648,
+        "batch_size": 1,
+        "top_k": 3,
+        "result_count": 3,
+        "empty_count": 0,
+        "error_type": null
+      }
+    },
+    {
+      "case": "один клиент",
+      "request_id": "01417b5623264f779a387775f21bfeaf",
+      "http_status": 200,
+      "input_bytes": 648,
+      "client_duration_ms": 27.674,
+      "log": {
+        "event": "request",
+        "request_id": "01417b5623264f779a387775f21bfeaf",
+        "method": "POST",
+        "route": "/predict",
+        "status": 200,
+        "duration_ms": 24.451,
+        "inference_ms": 20.928,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 648,
+        "batch_size": 1,
+        "top_k": 3,
+        "result_count": 3,
+        "empty_count": 0,
+        "error_type": null
+      }
+    },
+    {
+      "case": "один клиент",
+      "request_id": "69c56d2894534987aa852fd6ef302df4",
+      "http_status": 200,
+      "input_bytes": 648,
+      "client_duration_ms": 40.504,
+      "log": {
+        "event": "request",
+        "request_id": "69c56d2894534987aa852fd6ef302df4",
+        "method": "POST",
+        "route": "/predict",
+        "status": 200,
+        "duration_ms": 37.205,
+        "inference_ms": 32.111,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 648,
+        "batch_size": 1,
+        "top_k": 3,
+        "result_count": 3,
+        "empty_count": 0,
+        "error_type": null
+      }
+    },
+    {
+      "case": "один клиент",
+      "request_id": "5733f37de8df4daf9a89e0905e15208a",
+      "http_status": 200,
+      "input_bytes": 648,
+      "client_duration_ms": 23.762,
+      "log": {
+        "event": "request",
+        "request_id": "5733f37de8df4daf9a89e0905e15208a",
+        "method": "POST",
+        "route": "/predict",
+        "status": 200,
+        "duration_ms": 20.527,
+        "inference_ms": 17.301,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 648,
+        "batch_size": 1,
+        "top_k": 3,
+        "result_count": 3,
+        "empty_count": 0,
+        "error_type": null
+      }
+    },
+    {
+      "case": "один клиент",
+      "request_id": "a86db2794aa24a63bc39b2a4389f4d11",
+      "http_status": 200,
+      "input_bytes": 648,
+      "client_duration_ms": 41.918,
+      "log": {
+        "event": "request",
+        "request_id": "a86db2794aa24a63bc39b2a4389f4d11",
+        "method": "POST",
+        "route": "/predict",
+        "status": 200,
+        "duration_ms": 22.053,
+        "inference_ms": 18.518,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 648,
+        "batch_size": 1,
+        "top_k": 3,
+        "result_count": 3,
+        "empty_count": 0,
+        "error_type": null
+      }
+    },
+    {
+      "case": "один клиент",
+      "request_id": "d171bd29a6d24c57b92f3c847b5bea72",
+      "http_status": 200,
+      "input_bytes": 648,
+      "client_duration_ms": 24.437,
+      "log": {
+        "event": "request",
+        "request_id": "d171bd29a6d24c57b92f3c847b5bea72",
+        "method": "POST",
+        "route": "/predict",
+        "status": 200,
+        "duration_ms": 20.859,
+        "inference_ms": 17.62,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 648,
+        "batch_size": 1,
+        "top_k": 3,
+        "result_count": 3,
+        "empty_count": 0,
+        "error_type": null
+      }
+    },
+    {
+      "case": "один клиент",
+      "request_id": "2a3a060d6cfe48a8ad43dff35ebfe1ab",
+      "http_status": 200,
+      "input_bytes": 648,
+      "client_duration_ms": 23.767,
+      "log": {
+        "event": "request",
+        "request_id": "2a3a060d6cfe48a8ad43dff35ebfe1ab",
+        "method": "POST",
+        "route": "/predict",
+        "status": 200,
+        "duration_ms": 20.984,
+        "inference_ms": 17.81,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 648,
+        "batch_size": 1,
+        "top_k": 3,
+        "result_count": 3,
+        "empty_count": 0,
+        "error_type": null
+      }
+    },
+    {
+      "case": "один клиент",
+      "request_id": "fb4087751451405fa97222072f0c320b",
+      "http_status": 200,
+      "input_bytes": 648,
+      "client_duration_ms": 24.469,
+      "log": {
+        "event": "request",
+        "request_id": "fb4087751451405fa97222072f0c320b",
+        "method": "POST",
+        "route": "/predict",
+        "status": 200,
+        "duration_ms": 21.51,
+        "inference_ms": 18.09,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 648,
+        "batch_size": 1,
+        "top_k": 3,
+        "result_count": 3,
+        "empty_count": 0,
+        "error_type": null
+      }
+    },
+    {
+      "case": "один клиент",
+      "request_id": "6d8f9c65a5d8432091cb00c7e8acd2d3",
+      "http_status": 200,
+      "input_bytes": 648,
+      "client_duration_ms": 28.994,
+      "log": {
+        "event": "request",
+        "request_id": "6d8f9c65a5d8432091cb00c7e8acd2d3",
+        "method": "POST",
+        "route": "/predict",
+        "status": 200,
+        "duration_ms": 25.536,
+        "inference_ms": 21.777,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 648,
+        "batch_size": 1,
+        "top_k": 3,
+        "result_count": 3,
+        "empty_count": 0,
+        "error_type": null
+      }
+    },
+    {
+      "case": "100 клиентов",
+      "request_id": "6f3561e0f4e7460c9c1de7b946492064",
+      "http_status": 200,
+      "input_bytes": 62325,
+      "client_duration_ms": 41.408,
+      "log": {
+        "event": "request",
+        "request_id": "6f3561e0f4e7460c9c1de7b946492064",
+        "method": "POST",
+        "route": "/predict",
+        "status": 200,
+        "duration_ms": 35.566,
+        "inference_ms": 23.245,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 62325,
+        "batch_size": 100,
+        "top_k": 3,
+        "result_count": 300,
+        "empty_count": 0,
+        "error_type": null
+      }
+    },
+    {
+      "case": "совместимый маршрут",
+      "request_id": "b4ca45502c0748d4a100c9414d61b6c7",
+      "http_status": 200,
+      "input_bytes": 648,
+      "client_duration_ms": 25.02,
+      "log": {
+        "event": "request",
+        "request_id": "b4ca45502c0748d4a100c9414d61b6c7",
+        "method": "POST",
+        "route": "/recommend",
+        "status": 200,
+        "duration_ms": 21.842,
+        "inference_ms": 18.452,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 648,
+        "batch_size": 1,
+        "top_k": 3,
+        "result_count": 3,
+        "empty_count": 0,
+        "error_type": null
+      }
+    },
+    {
+      "case": "неизвестное поле и поддельный request_id",
+      "request_id": "82e77a962ba1474c84f5b3735e574294",
+      "http_status": 422,
+      "input_bytes": 676,
+      "client_duration_ms": 4.426,
+      "log": {
+        "event": "request",
+        "request_id": "82e77a962ba1474c84f5b3735e574294",
+        "method": "POST",
+        "route": "/predict",
+        "status": 422,
+        "duration_ms": 0.797,
+        "inference_ms": null,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 676,
+        "batch_size": null,
+        "top_k": null,
+        "result_count": null,
+        "empty_count": null,
+        "error_type": null
+      }
+    },
+    {
+      "case": "пустой объект",
+      "request_id": "ec0570b508aa430d82465f814042a1d6",
+      "http_status": 422,
+      "input_bytes": 2,
+      "client_duration_ms": 3.661,
+      "log": {
+        "event": "request",
+        "request_id": "ec0570b508aa430d82465f814042a1d6",
+        "method": "POST",
+        "route": "/predict",
+        "status": 422,
+        "duration_ms": 0.549,
+        "inference_ms": null,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 2,
+        "batch_size": null,
+        "top_k": null,
+        "result_count": null,
+        "empty_count": null,
+        "error_type": null
+      }
+    },
+    {
+      "case": "некорректный JSON",
+      "request_id": "ac6323cc8c3f490984b553738189e32e",
+      "http_status": 422,
+      "input_bytes": 11,
+      "client_duration_ms": 3.374,
+      "log": {
+        "event": "request",
+        "request_id": "ac6323cc8c3f490984b553738189e32e",
+        "method": "POST",
+        "route": "/predict",
+        "status": 422,
+        "duration_ms": 0.522,
+        "inference_ms": null,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 11,
+        "batch_size": null,
+        "top_k": null,
+        "result_count": null,
+        "empty_count": null,
+        "error_type": null
+      }
+    },
+    {
+      "case": "слишком большое тело",
+      "request_id": "50713f1d0f894d28bd09a0ba33550fa4",
+      "http_status": 413,
+      "input_bytes": 262145,
+      "client_duration_ms": 5.678,
+      "log": {
+        "event": "request",
+        "request_id": "50713f1d0f894d28bd09a0ba33550fa4",
+        "method": "POST",
+        "route": "/predict",
+        "status": 413,
+        "duration_ms": 1.878,
+        "inference_ms": null,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 262145,
+        "batch_size": null,
+        "top_k": null,
+        "result_count": null,
+        "empty_count": null,
+        "error_type": null
+      }
+    },
+    {
+      "case": "другой Content-Type",
+      "request_id": "ffe6d26c7edc4d4c8388bfbbcb3c75e4",
+      "http_status": 415,
+      "input_bytes": 648,
+      "client_duration_ms": 3.523,
+      "log": {
+        "event": "request",
+        "request_id": "ffe6d26c7edc4d4c8388bfbbcb3c75e4",
+        "method": "POST",
+        "route": "/predict",
+        "status": 415,
+        "duration_ms": 0.436,
+        "inference_ms": null,
+        "model_version": "catboost-2016-04-51f919f6cc71-v2",
+        "input_bytes": 0,
+        "batch_size": null,
+        "top_k": null,
+        "result_count": null,
+        "empty_count": null,
+        "error_type": null
+      }
+    }
+  ],
+  "prometheus": {
+    "checked_at_utc": "2026-12-12T17:39:40+00:00",
+    "targets": {
+      "bank_reco": "up",
+      "prometheus": "up"
+    },
+    "rule_health": {
+      "BankRecoApiUnavailable": "ok",
+      "BankRecoHighErrorRate": "ok",
+      "BankRecoHighLatency": "ok",
+      "BankRecoMissingProfileValues": "ok"
+    },
+    "observed_scored_clients": 213
+  }
+}

@@ -1,0 +1,41 @@
+name: Проверка Airflow и Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  orchestration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements-api.txt
+            requirements-checks.txt
+            requirements-pipeline.txt
+      - name: Установить зависимости проверки Registry
+        run: python -m pip install -r requirements-pipeline.txt
+      - name: Проверить допуск, отказ и повтор в Airflow
+        run: python -m scripts.verify_orchestration --output runtime/orchestration-proof
+      - name: Сохранить подтверждения запуска
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: airflow-release
+          path: |
+            runtime/orchestration-proof/
+            runtime/releases/*/manifest.json
+            runtime/releases/*/model.bin
+          retention-days: 7

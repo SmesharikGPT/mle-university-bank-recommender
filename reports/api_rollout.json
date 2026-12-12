@@ -1,0 +1,167 @@
+{
+  "measured_at_utc": "2026-12-12T17:39:30+00:00",
+  "image_reference": "mle-university-bank-recommender:2.0.0",
+  "image_id": "sha256:b966faaf45dd3bce96a5b3a62c167d782063113a5a74e6c6700a2a411986f47a",
+  "restart_command": [
+    "docker",
+    "compose",
+    "up",
+    "-d",
+    "--no-build",
+    "--force-recreate",
+    "--wait",
+    "--wait-timeout",
+    "45",
+    "api"
+  ],
+  "steps": [
+    {
+      "phase": "starting_previous",
+      "BANK_RECO_MODEL_PATH": "/app/runtime/smoke-rollback/model.bin",
+      "artifact_source": "aa33555:models/model.bin",
+      "sha256": "7dea687df50501b9776387e0c98ad98a19f7ce86d386e753e59f7827cf647862",
+      "model_version": "catboost-2016-04-51f919f6cc71-v1",
+      "api_version": "2.0.0",
+      "checks": [
+        {
+          "case": "готовность",
+          "request_id": "1246440cc41a40fd9966fc20b25cfe9f",
+          "http_status": 200,
+          "input_bytes": 0,
+          "client_duration_ms": 30.944
+        },
+        {
+          "case": "версия",
+          "request_id": "1648a125c5004a648723c173e87ef81c",
+          "http_status": 200,
+          "input_bytes": 0,
+          "client_duration_ms": 4.067
+        },
+        {
+          "case": "один клиент",
+          "request_id": "3b346b5e14c74903955db6a65dfc638f",
+          "http_status": 200,
+          "input_bytes": 648,
+          "client_duration_ms": 30.149
+        }
+      ],
+      "status_counts": {
+        "200": 5,
+        "413": 1,
+        "415": 1,
+        "422": 3
+      }
+    },
+    {
+      "phase": "release_selected",
+      "BANK_RECO_MODEL_PATH": "/app/models/model.bin",
+      "artifact_source": "models/model.bin",
+      "sha256": "193a790f7cb189ebae4c8184dc58dbdecd303f207a7596ed366e4fcb236952c8",
+      "model_version": "catboost-2016-04-51f919f6cc71-v2",
+      "api_version": "2.0.0",
+      "checks": [
+        {
+          "case": "готовность",
+          "request_id": "e0fbab5a3dbc4b7793ebe4e8eb280ebf",
+          "http_status": 200,
+          "input_bytes": 0,
+          "client_duration_ms": 13.689
+        },
+        {
+          "case": "версия",
+          "request_id": "42e3b531d1214a58b593cb11b5ad8c64",
+          "http_status": 200,
+          "input_bytes": 0,
+          "client_duration_ms": 6.596
+        },
+        {
+          "case": "один клиент",
+          "request_id": "230e70f5008e45bc83f041402862e96a",
+          "http_status": 200,
+          "input_bytes": 648,
+          "client_duration_ms": 48.194
+        }
+      ],
+      "status_counts": {
+        "200": 5,
+        "413": 1,
+        "415": 1,
+        "422": 3
+      }
+    },
+    {
+      "phase": "rollback_previous",
+      "BANK_RECO_MODEL_PATH": "/app/runtime/smoke-rollback/model.bin",
+      "artifact_source": "aa33555:models/model.bin",
+      "sha256": "7dea687df50501b9776387e0c98ad98a19f7ce86d386e753e59f7827cf647862",
+      "model_version": "catboost-2016-04-51f919f6cc71-v1",
+      "api_version": "2.0.0",
+      "checks": [
+        {
+          "case": "готовность",
+          "request_id": "a732d834736e4ffb9f6e137d82f1d8c6",
+          "http_status": 200,
+          "input_bytes": 0,
+          "client_duration_ms": 20.57
+        },
+        {
+          "case": "версия",
+          "request_id": "1dbbfde0f2da4381949028c3955510e2",
+          "http_status": 200,
+          "input_bytes": 0,
+          "client_duration_ms": 5.336
+        },
+        {
+          "case": "один клиент",
+          "request_id": "b576f2dde9054562b9184824f337a3e6",
+          "http_status": 200,
+          "input_bytes": 648,
+          "client_duration_ms": 50.271
+        }
+      ],
+      "status_counts": {
+        "200": 5,
+        "413": 1,
+        "415": 1,
+        "422": 3
+      }
+    },
+    {
+      "phase": "restore_selected",
+      "BANK_RECO_MODEL_PATH": "/app/models/model.bin",
+      "artifact_source": "models/model.bin",
+      "sha256": "193a790f7cb189ebae4c8184dc58dbdecd303f207a7596ed366e4fcb236952c8",
+      "model_version": "catboost-2016-04-51f919f6cc71-v2",
+      "api_version": "2.0.0",
+      "checks": [
+        {
+          "case": "готовность",
+          "request_id": "8247d434f0d940eda7ee12805d2f36cb",
+          "http_status": 200,
+          "input_bytes": 0,
+          "client_duration_ms": 25.153
+        },
+        {
+          "case": "версия",
+          "request_id": "45541275fd08499fa16e1f98e1145894",
+          "http_status": 200,
+          "input_bytes": 0,
+          "client_duration_ms": 4.823
+        },
+        {
+          "case": "один клиент",
+          "request_id": "64b43957833848bfaf8758461540fb87",
+          "http_status": 200,
+          "input_bytes": 648,
+          "client_duration_ms": 61.518
+        }
+      ],
+      "status_counts": {
+        "200": 5,
+        "413": 1,
+        "415": 1,
+        "422": 3
+      }
+    }
+  ]
+}
